@@ -12,9 +12,6 @@ header p{font-size:12px;color:var(--mut)}
 .who{margin-left:auto;font-size:12px;text-align:right;color:var(--mut);font-weight:500}
 .who a{color:var(--b)!important;opacity:1!important;font-weight:600;text-decoration:none}
 main{max-width:900px;margin:auto;padding:18px 16px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:5}
-nav{overflow-x:auto}nav button{flex:1 0 auto;padding-left:14px!important;padding-right:14px!important;white-space:nowrap;border:0;background:none;padding:11px 2px 10px;font-size:12px;color:var(--mut);cursor:pointer;border-top:2px solid transparent;font-weight:500}
-nav button.on{color:var(--b);font-weight:700;border-top-color:var(--b)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 2px #0f172a0a}
 h2{font-size:17px;font-weight:700;color:var(--ink);margin:2px 0 12px}
 main>h2{margin-top:6px}
@@ -48,11 +45,28 @@ input[type=file]{padding:8px;background:var(--soft);border-style:dashed;border-c
 .sum{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:6px;font-size:13px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center}.sum.h{font-weight:700;color:var(--mut);font-size:12px}.sum.t{font-weight:700;border-bottom:0}.bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:3px}.bar i{display:block;height:100%;background:var(--b)}
 textarea.out{min-height:220px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#f8fafc}
 select.inl{width:auto;padding:5px 8px;font-size:13px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fffffff2;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+nav .ni{max-width:900px;width:100%;display:flex}
+nav button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;padding:8px 2px 7px;font:500 11px/1.1 inherit;color:var(--mut);cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
+nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+nav button.on{color:var(--b);font-weight:700}
+nav button.on::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--b)}
+#more{position:fixed;inset:0;background:#0f172a66;z-index:8;display:none}
+#more.open{display:block}
+#more .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;padding:10px 16px calc(78px + env(safe-area-inset-bottom));max-width:900px;margin:auto;box-shadow:0 -8px 30px #0f172a26}
+#more .grab{width:38px;height:4px;border-radius:3px;background:#cbd5e1;margin:2px auto 12px}
+#more .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#more .grid button{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--soft);border:1px solid #dbe6fd;border-radius:14px;padding:14px 4px;font:600 12.5px inherit;color:var(--b2);cursor:pointer}
+#more .grid button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#more .grid button.on{background:var(--b);color:#fff;border-color:var(--b)}
+header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.brand>div:nth-child(2){min-width:0}.who{white-space:nowrap;flex-shrink:0}
+@media(max-width:400px){header h1{font-size:14.5px}header{padding:10px 12px}main{padding:14px 12px}}
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="logo">W</div><div><h1>Wisdom Students · Wandoor Zone</h1><p>Zone Secretariat Hub</p></div><div class="who" id="who"></div></div></header>
-<main id="view"></main><nav id="nav"></nav>
+<header><div class="brand"><div class="logo">W</div><div><h1>Wisdom Students</h1><p>Wandoor Zone · Secretariat Hub</p></div><div class="who" id="who"></div></div></header>
+<main id="view"></main><nav id="nav"></nav><div id="more" onclick="closeMore()"></div>
 <div id="lb" onclick="this.style.display='none'"><img id="lbi"></div><div class="toast" id="toast"></div>
 <script>
 const SB_URL='https://wwynlrxqgjynzkpuahfe.supabase.co', SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind3eW5scnhxZ2p5bnprcHVhaGZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NDc3MzksImV4cCI6MjExMjAyMzczOX0.2XCOM92-XyPZs6V96H9m3k1ckTPYbEl4Z4xuyk5YZww';
@@ -126,6 +140,8 @@ async function pick(inp,key){const files=[...inp.files];for(const f of files){if
 const thumbs=a=>{const l=(a||[]).filter(okImg);if(!l.length)return '';IMGS.push(l);return `<div class="thumbs" data-i="${IMGS.length-1}"></div>`};
 function zoom(s){if(!okImg(s))return;$('#lbi').src=s;$('#lb').style.display='flex'}
 function hydrate(){if(tab==='export'&&curTab)fillExport();document.querySelectorAll('#view .thumbs[data-i]').forEach(b=>mkImgs(b,IMGS[+b.dataset.i]||[]));paintPrev()}
+const P=d=>`<svg viewBox="0 0 24 24">${d}</svg>`,IC={notices:P('<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>'),calendar:P('<rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/>'),minutes:P('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'),photos:P('<rect x="3" y="3.5" width="18" height="17" rx="2.5"/><circle cx="9" cy="9.5" r="1.8"/><path d="m21 16-5-5-8.5 9"/>'),duties:P('<rect x="4" y="3.5" width="16" height="17.5" rx="2.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/>'),reports:P('<path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12.5 16V8M17 16v-3"/>'),receipts:P('<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>'),attendance:P('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7.5" r="3.5"/><path d="m16 11 2 2 4-4"/>'),export:P('<path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/>'),members:P('<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7.5" r="3.5"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.6a4 4 0 0 1 0 7.8"/>'),more:P('<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>')};
+function openMore(){$('#more').classList.add('open')}function closeMore(){$('#more').classList.remove('open')}
 function go(t){tab=t;render();scrollTo(0,0)}
 const pname=id=>(D.profiles.find(p=>p.id===id)||{}).name||'Member';
 async function run(fn,msg){try{await fn();await load();render();msg&&toast(msg)}catch(e){toast(e.message)}}
@@ -199,7 +215,10 @@ function render0(){
  if(!me.approved){$('#nav').innerHTML='';$('#view').innerHTML='<div class="card"><h2>Waiting for approval</h2><p>Your account is created. The admin needs to approve it before you can use the hub. Check again later.</p><button class="btn alt" onclick="boot()">Refresh</button></div>';return}
  const T=[['notices','Notices'],['calendar','Calendar'],['minutes','Minutes'],['photos','Photos'],['duties',isAdmin()?'Duties':'My duties'],['reports','Reports'],['receipts','Receipts']];if(isAdmin())T.push(['attendance','Attendance']);T.push(['export','Export']);if(isAdmin())T.push(['members','Members']);
  if(!T.some(t=>t[0]===tab))tab='notices';
- $('#nav').innerHTML=T.map(([k,l])=>`<button class="${k===tab?'on':''}" onclick="go('${k}')">${l}</button>`).join('');
+ const PRI=['notices','calendar','minutes','duties'],pri=T.filter(t=>PRI.includes(t[0])),rest=T.filter(t=>!PRI.includes(t[0])),inMore=rest.some(t=>t[0]===tab);
+ $('#nav').innerHTML='<div class="ni">'+pri.map(([k,l])=>`<button class="${k===tab?'on':''}" onclick="go('${k}')">${IC[k]}<span>${l}</span></button>`).join('')+`<button class="${inMore?'on':''}" onclick="openMore()">${IC.more}<span>More</span></button></div>`;
+ $('#more').innerHTML=`<div class="sheet" onclick="event.stopPropagation()"><div class="grab"></div><div class="grid">${rest.map(([k,l])=>`<button class="${k===tab?'on':''}" onclick="go('${k}')">${IC[k]}<span>${l}</span></button>`).join('')}</div></div>`;
+ closeMore();
  $('#view').innerHTML=V[tab]();
 }
 function addMin(){const b=$('#mx').value.trim();if(!b&&!draft.min.length)return toast('Add text or a photo');run(async()=>{await ins('minutes',{mdate:$('#md').value,title:$('#mt').value.trim(),body:b,images:draft.min,by_name:me.name});draft.min=[];clearF=true},'Minutes saved')}
