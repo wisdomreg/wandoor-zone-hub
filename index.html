@@ -175,7 +175,7 @@ h3 .tag{margin-left:6px}
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="logo">W</div><div><h1>Wisdom Students</h1><p>Wandoor Zone · Secretariat Hub</p></div><button class="bell" id="bell" onclick="openNt()" aria-label="Upcoming events"></button><div class="who" id="who"></div></div></header>
+<header><div class="brand"><div class="logo">W</div><div><h1>Wisdom Students</h1><p>Wandoor Zone · Secretariat Hub</p></div><button class="bell" id="bell" onclick="openNt()" aria-label="Notifications"></button><div class="who" id="who"></div></div></header>
 <main id="view"></main><nav id="nav"></nav><div id="more" onclick="closeMore()"></div>
 <div id="nt" onclick="closeNt()"></div>
 <div id="lb" onclick="this.style.display='none'"><img id="lbi"></div><div class="toast" id="toast"></div>
@@ -394,11 +394,18 @@ const sig=m=>[m.mdate,m.mtime,m.title].join('|');
 const soonEv=n=>{const t=today(),e=addDays(t,n);return D.meets.filter(m=>m.mdate>=t&&m.mdate<=e).sort((a,b)=>(a.mdate+(a.mtime||'')).localeCompare(b.mdate+(b.mtime||'')))};
 const seenMap=()=>{try{return JSON.parse(localStorage.getItem('wzh_seen_'+(me&&me.id))||'{}')}catch(e){return{}}};
 const unseen=()=>{const s=seenMap();return soonEv(7).filter(m=>s[m.id]!==sig(m))};
+const dsig=d=>[d.title,d.due||'',d.program||''].join('|');
+const dseenMap=()=>{try{return JSON.parse(localStorage.getItem('wzh_dseen_'+(me&&me.id))||'{}')}catch(e){return{}}};
+const myDuties=()=>me?D.duties.filter(d=>d.assignee===me.id):[];
+const unseenD=()=>{const s=dseenMap();return myDuties().filter(d=>d.status!=='done'&&s[d.id]!==dsig(d))};
 function dayLabel(ds){const t=today();return ds===t?'Today':ds===addDays(t,1)?'Tomorrow':new Date(ds+'T00:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'})}
-function paintBell(){const b=$('#bell');if(!b)return;if(!sess||!me||!me.approved){b.style.display='none';return}const n=unseen().length;b.style.display='flex';b.innerHTML=IC.bell+(n?`<span class="bd">${n}</span>`:'')}
+function paintBell(){const b=$('#bell');if(!b)return;if(!sess||!me||!me.approved){b.style.display='none';return}const n=unseen().length+unseenD().length;b.style.display='flex';b.innerHTML=IC.bell+(n?`<span class="bd">${n}</span>`:'')}
+const h3s=t=>`<h3 style="font-size:12px;color:var(--b);text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2px">${t}</h3>`;
 function openNt(){const l=soonEv(7),g={};l.forEach(m=>(g[m.mdate]=g[m.mdate]||[]).push(m));
- $('#nt').innerHTML=`<div class="pn" onclick="event.stopPropagation()"><h2>Coming up</h2><div class="sub">Next 7 days</div>${l.length?Object.keys(g).map(ds=>`<h3 style="font-size:12px;color:var(--b);text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2px">${dayLabel(ds)}</h3>${g[ds].map(evRow).join('')}`).join(''):'<div class="empty" style="margin-top:8px">No events in the next 7 days.</div>'}<button class="btn alt" style="margin-top:14px" onclick="go('calendar');closeNt()">Open calendar</button></div>`;
- $('#nt').classList.add('open');const s=seenMap();l.forEach(m=>s[m.id]=sig(m));localStorage.setItem('wzh_seen_'+me.id,JSON.stringify(s));paintBell()}
+ const dl=myDuties().filter(d=>d.status!=='done');
+ const dRow=d=>`<div class="ev"><div class="bar2 k4"></div><div><b>${esc(d.title)}</b><div class="meta"><span class="tag kc4" style="margin:0 4px 0 0">Duty</span>${d.due?'Due '+fmt(d.due):'No due date'}${d.program?' \u00b7 '+esc(d.program):''}</div></div></div>`;
+ $('#nt').innerHTML=`<div class="pn" onclick="event.stopPropagation()"><h2>Notifications</h2>${h3s('Duties for you')}${dl.length?dl.map(dRow).join(''):'<div class="empty" style="margin-top:8px">No duties assigned to you.</div>'}${h3s('Coming up \u00b7 next 7 days')}${l.length?Object.keys(g).map(ds=>h3s(dayLabel(ds))+g[ds].map(evRow).join('')).join(''):'<div class="empty" style="margin-top:8px">No events in the next 7 days.</div>'}<div style="display:flex;gap:8px;margin-top:14px"><button class="btn alt" style="flex:1" onclick="go('duties');closeNt()">Open duties</button><button class="btn alt" style="flex:1" onclick="go('calendar');closeNt()">Open calendar</button></div></div>`;
+ $('#nt').classList.add('open');const s=seenMap();l.forEach(m=>s[m.id]=sig(m));localStorage.setItem('wzh_seen_'+me.id,JSON.stringify(s));const q=dseenMap();myDuties().forEach(d=>q[d.id]=dsig(d));localStorage.setItem('wzh_dseen_'+me.id,JSON.stringify(q));paintBell()}
 function closeNt(){$('#nt').classList.remove('open')}
 function soonCard(){const l=soonEv(3);if(!l.length)return '';return `<div class="card soon"><h2>Coming up</h2>${l.map(m=>`<div class="ev"><div class="bar2${kcls(m.kind)}"></div><div><b>${esc(m.title)}</b><div class="meta"><span class="tag${m.mdate===today()?' d':''}">${dayLabel(m.mdate)}</span> ${m.mtime?esc(m.mtime):''}${m.venue?' \u00b7 '+esc(m.venue):''}</div></div></div>`).join('')}</div>`}
 const _vn=V.notices;V.notices=()=>soonCard()+_vn();
