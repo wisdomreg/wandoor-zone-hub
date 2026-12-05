@@ -136,11 +136,48 @@ h3 .tag{margin-left:6px}
 @media(max-width:340px){header h1{font-size:13.5px}.who{max-width:78px;white-space:normal;line-height:1.25}header{padding:9px 10px}}
 @media(max-width:340px){.sum{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr) minmax(0,1.05fr) minmax(0,.95fr);gap:4px;font-size:12px}.sum b{font-size:12px;overflow-wrap:break-word;hyphens:manual}.sum.h{font-size:8.5px}.card{padding:13px}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chip{border:1px solid var(--line);background:#fff;color:#475569;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}.chip.on{background:var(--b);border-color:var(--b);color:#fff}
+
+/* calendar + alerts */
+.cal{padding:14px 12px 12px}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding:0 2px}
+.cal-h b{font-size:16px;letter-spacing:-.02em;color:#0b1b3f}
+.cal-h .nv{display:flex;gap:6px;align-items:center}
+.cal-h button{border:1px solid var(--line);background:#fff;color:#334155;border-radius:10px;height:34px;min-width:34px;padding:0 10px;font:600 12.5px inherit;font-family:inherit;cursor:pointer}
+.cal-h button:active{background:var(--soft)}
+.cal-w,.cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.cal-w span{text-align:center;font-size:10.5px;font-weight:700;color:var(--mut);letter-spacing:.04em;text-transform:uppercase;padding:4px 0 6px}
+.cal-g button{position:relative;aspect-ratio:1/1.06;border:0;background:transparent;border-radius:12px;font:600 14px inherit;font-family:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:8px;gap:3px}
+.cal-g button.o{color:#b6c0cf}
+.cal-g button.td{color:var(--b);background:var(--soft);box-shadow:inset 0 0 0 1.5px #bfd3fb}
+.cal-g button.sl{background:linear-gradient(180deg,#2563eb,#1d4ed8);color:#fff;box-shadow:0 6px 14px rgba(29,78,216,.28)}
+.cal-g button.e{}
+.cal-g .dots{display:flex;gap:3px;height:6px;align-items:center}
+.cal-g .dots i{width:5px;height:5px;border-radius:50%;background:var(--b);display:block}
+.cal-g .dots i.k2{background:#16a34a}.cal-g .dots i.k3{background:#d97706}.cal-g .dots i.k4{background:#94a3b8}
+.cal-g button.sl .dots i{background:#fff;opacity:.9}
+.cal-d{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.cal-d h3{font-size:13px;color:var(--mut);font-weight:700;letter-spacing:.03em;text-transform:uppercase;margin-bottom:8px}
+.ev{display:flex;gap:10px;align-items:flex-start;padding:9px 0}.ev+.ev{border-top:1px solid var(--line)}
+.ev .bar2{width:4px;align-self:stretch;border-radius:4px;background:var(--b);flex-shrink:0}
+.ev .bar2.k2{background:#16a34a}.ev .bar2.k3{background:#d97706}.ev .bar2.k4{background:#94a3b8}
+.ev b{font-size:14.5px;display:block}.ev .meta{margin-top:2px}
+.bell{margin-left:auto;position:relative;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:#fff;display:none;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0}
+.bell svg{width:20px;height:20px;stroke:#334155;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bell .bd{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:#dc2626;color:#fff;font:700 11px/18px inherit;font-family:inherit;text-align:center;padding:0 4px;border:2px solid #fff;box-sizing:content-box}
+.bell+.who{margin-left:10px}
+#nt{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:9;display:none}#nt.open{display:block}
+#nt .pn{position:absolute;top:62px;left:10px;right:10px;max-width:520px;margin:auto;background:#fff;border-radius:18px;padding:16px;box-shadow:0 20px 50px rgba(15,23,42,.28);max-height:70vh;overflow:auto}
+#nt h2{margin:0 0 4px;font-size:16px}#nt .sub{font-size:12px;color:var(--mut);margin-bottom:6px}
+.soon{border-color:#cfe0ff;background:linear-gradient(180deg,#f5f9ff,#fff)}
+.soon h2{display:flex;align-items:center;gap:8px}.soon .tag{margin-left:0}
+.tag.kc1{background:#e8efff;color:#1d4ed8;border-color:#c9d9fb}.tag.kc2{background:#e6f6ec;color:#15803d;border-color:#bfe6cd}.tag.kc3{background:#fef3dc;color:#b45309;border-color:#f6dca4}.tag.kc4{background:#eef1f5;color:#475569;border-color:#d8dee8}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:11.5px;color:var(--mut);font-weight:600}.leg span{display:flex;align-items:center;gap:5px}.leg i{width:9px;height:9px;border-radius:50%;background:var(--b);display:block}.leg i.k2{background:#16a34a}.leg i.k3{background:#d97706}.leg i.k4{background:#94a3b8}
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="logo">W</div><div><h1>Wisdom Students</h1><p>Wandoor Zone · Secretariat Hub</p></div><div class="who" id="who"></div></div></header>
+<header><div class="brand"><div class="logo">W</div><div><h1>Wisdom Students</h1><p>Wandoor Zone · Secretariat Hub</p></div><button class="bell" id="bell" onclick="openNt()" aria-label="Upcoming events"></button><div class="who" id="who"></div></div></header>
 <main id="view"></main><nav id="nav"></nav><div id="more" onclick="closeMore()"></div>
+<div id="nt" onclick="closeNt()"></div>
 <div id="lb" onclick="this.style.display='none'"><img id="lbi"></div><div class="toast" id="toast"></div>
 <script>
 const SB_URL='https://wwynlrxqgjynzkpuahfe.supabase.co', SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind3eW5scnhxZ2p5bnprcHVhaGZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NDc3MzksImV4cCI6MjExMjAyMzczOX0.2XCOM92-XyPZs6V96H9m3k1ckTPYbEl4Z4xuyk5YZww';
@@ -224,7 +261,7 @@ async function pick(inp,key){const files=[...inp.files];for(const f of files){if
 const thumbs=a=>{const l=(a||[]).filter(okImg);if(!l.length)return '';IMGS.push(l);return `<div class="thumbs" data-i="${IMGS.length-1}"></div>`};
 function zoom(s){if(!okImg(s))return;$('#lbi').src=s;$('#lb').style.display='flex'}
 function hydrate(){if(tab==='export'&&curTab)fillExport();document.querySelectorAll('#view .thumbs[data-i]').forEach(b=>mkImgs(b,IMGS[+b.dataset.i]||[]));paintPrev()}
-const P=d=>`<svg viewBox="0 0 24 24">${d}</svg>`,IC={notices:P('<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>'),calendar:P('<rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/>'),minutes:P('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'),photos:P('<rect x="3" y="3.5" width="18" height="17" rx="2.5"/><circle cx="9" cy="9.5" r="1.8"/><path d="m21 16-5-5-8.5 9"/>'),duties:P('<rect x="4" y="3.5" width="16" height="17.5" rx="2.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/>'),reports:P('<path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12.5 16V8M17 16v-3"/>'),receipts:P('<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>'),attendance:P('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7.5" r="3.5"/><path d="m16 11 2 2 4-4"/>'),export:P('<path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/>'),members:P('<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7.5" r="3.5"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.6a4 4 0 0 1 0 7.8"/>'),more:P('<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>')};
+const P=d=>`<svg viewBox="0 0 24 24">${d}</svg>`,IC={bell:P('<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>'),notices:P('<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>'),calendar:P('<rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/>'),minutes:P('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'),photos:P('<rect x="3" y="3.5" width="18" height="17" rx="2.5"/><circle cx="9" cy="9.5" r="1.8"/><path d="m21 16-5-5-8.5 9"/>'),duties:P('<rect x="4" y="3.5" width="16" height="17.5" rx="2.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/>'),reports:P('<path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12.5 16V8M17 16v-3"/>'),receipts:P('<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>'),attendance:P('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7.5" r="3.5"/><path d="m16 11 2 2 4-4"/>'),export:P('<path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/>'),members:P('<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7.5" r="3.5"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.6a4 4 0 0 1 0 7.8"/>'),more:P('<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>')};
 function openMore(){$('#more').classList.add('open')}function closeMore(){$('#more').classList.remove('open')}
 function go(t){tab=t;render();scrollTo(0,0)}
 const pname=id=>(D.profiles.find(p=>p.id===id)||{}).name||'Member';
@@ -250,8 +287,8 @@ notices(){const l=[...D.ann].sort((a,b)=>(b.pinned-a.pinned)||(new Date(b.create
  return (can('notices')?`<div class="card"><h2>Post announcement</h2><label>Title</label><input id="ant" maxlength="200"><label>Message</label><textarea id="anb" style="min-height:90px" maxlength="5000"></textarea><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="anp" style="width:auto"> Pin to top</label><button class="btn" onclick="addAnn()">Post</button></div>`:'')+`<h2>Announcements</h2>`+(l.length?l.map(a=>`<div class="card"><div class="top"><div><h3>${esc(a.title)} ${a.pinned?'<span class="tag p">Pinned</span>':''}</h3><div class="meta">${fmt(a.created_at)} \u00b7 ${esc(a.by_name)}</div></div>${can('notices')?`<div class="acts"><button class="btn sm alt" onclick="pinAnn('${U(a.id)}',${!a.pinned})">${a.pinned?'Unpin':'Pin'}</button><button class="btn sm del" onclick="del('announcements','${U(a.id)}')">Delete</button></div>`:''}</div><div class="body">${esc(a.body)}</div></div>`).join(''):'<div class="empty">No announcements yet.</div>')},
 calendar(){const t=today(),up=D.meets.filter(m=>m.mdate>=t).reverse(),past=D.meets.filter(m=>m.mdate<t);
  const mine=id=>(D.att.find(a=>a.meeting_id===id&&a.member_id===me.id)||{}).status;
- const card=m=>{const c=D.att.filter(a=>a.meeting_id===m.id),my=mine(m.id);return `<div class="card"><div class="top"><div><h3>${esc(m.title)} <span class="tag">${KIND[m.kind]||'Other'}</span></h3><div class="meta">${fmt(m.mdate)}${m.mtime?' \u00b7 '+esc(m.mtime):''}${m.unit?' \u00b7 '+esc(m.unit):''}${m.venue?' \u00b7 '+esc(m.venue):''}</div></div><div class="acts">${can('calendar')?`<span class="tag d">${c.filter(a=>a.status==='present').length} present</span><button class="btn sm del" onclick="del('meetings','${U(m.id)}')">Delete</button>`:(my?`<span class="tag ${my==='present'?'d':'p'}">${ATT[my]}</span>`:'')}</div></div>${m.notes?`<div class="body">${esc(m.notes)}</div>`:''}</div>`};
- return (can('calendar')?`<div class="card"><h2>Add to calendar</h2><label>Title</label><input id="ct" maxlength="200" placeholder="Zonal Secretariat meeting"><div class="row"><div><label>Date</label><input type="date" id="cd" value="${t}"></div><div><label>Time</label><input id="cm" maxlength="20" placeholder="6:00 AM"></div></div><div class="row"><div><label>Type</label><select id="ck">${Object.entries(KIND).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div><div><label>Unit (optional)</label><select id="cu"><option value="">-</option>${D.units.map(u=>`<option>${esc(u.name)}</option>`).join('')}</select></div></div><label>Venue</label><input id="cv" maxlength="200"><label>Notes</label><input id="cn" maxlength="1000"><button class="btn" onclick="addMeet()">Add</button></div>`:'')+`<h2>Upcoming</h2>${up.length?up.map(card).join(''):'<div class="empty">Nothing scheduled.</div>'}${past.length?`<h2>Past</h2>${past.map(card).join('')}`:''}`},
+ const card=m=>{const c=D.att.filter(a=>a.meeting_id===m.id),my=mine(m.id);return `<div class="card"><div class="top"><div><h3>${esc(m.title)} <span class="tag kc${kn(m.kind)}">${KIND[m.kind]||'Other'}</span></h3><div class="meta">${fmt(m.mdate)}${m.mtime?' \u00b7 '+esc(m.mtime):''}${m.unit?' \u00b7 '+esc(m.unit):''}${m.venue?' \u00b7 '+esc(m.venue):''}</div></div><div class="acts">${can('calendar')?`<span class="tag d">${c.filter(a=>a.status==='present').length} present</span><button class="btn sm alt" onclick="editMeet('${U(m.id)}')">Edit</button><button class="btn sm del" onclick="del('meetings','${U(m.id)}')">Delete</button>`:(my?`<span class="tag ${my==='present'?'d':'p'}">${ATT[my]}</span>`:'')}</div></div>${m.notes?`<div class="body">${esc(m.notes)}</div>`:''}</div>`};
+ return calGrid()+(can('calendar')?`<div class="card"><h2>${calEdit?'Edit event':'Add event'}</h2><label>Title</label><input id="ct" maxlength="200" placeholder="Zonal Secretariat meeting"><div class="row"><div><label>Date</label><input type="date" id="cd" value="${calSel||t}"></div><div><label>Time</label><input id="cm" maxlength="20" placeholder="6:00 AM"></div></div><div class="row"><div><label>Type</label><select id="ck">${Object.entries(KIND).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div><div><label>Unit (optional)</label><select id="cu"><option value="">-</option>${D.units.map(u=>`<option>${esc(u.name)}</option>`).join('')}</select></div></div><label>Venue</label><input id="cv" maxlength="200"><label>Notes</label><input id="cn" maxlength="1000"><button class="btn" onclick="addMeet()">${calEdit?'Save changes':'Add to calendar'}</button>${calEdit?'<button class="btn alt" style="margin-top:8px" onclick="calEdit=\'\';render()">Cancel</button>':''}</div>`:'')+`<h2>All upcoming</h2>${up.length?up.map(card).join(''):'<div class="empty">Nothing scheduled.</div>'}${past.length?`<h2>Past</h2>${past.map(card).join('')}`:''}`},
 attendance(){if(!D.meets.length)return '<h2>Attendance</h2><div class="empty">'+(can('attendance')?'Add a meeting in the Calendar tab first.':'No meetings yet.')+'</div>';
  if(!D.meets.some(m=>m.id===attMeet)){const t=today();attMeet=(D.meets.find(m=>m.mdate<=t)||D.meets[0]).id}
  const ppl=D.profiles.filter(p=>p.approved),rows=D.att.filter(a=>a.meeting_id===attMeet),st=p=>(rows.find(a=>a.member_id===p.id)||{}).status||'';
@@ -288,7 +325,7 @@ function render(){
  hydrate();
 }
 function render0(){
- const hdr=$('#who');
+ const hdr=$('#who');paintBell();
  if(!sess||!me){hdr.innerHTML='';$('#nav').innerHTML='';$('#view').innerHTML=loginView();return}
  hdr.innerHTML=`${esc(me.name)}${isAdmin()?' · Admin':(mySecs().length?' · In-charge':' · Member')}<br><a href="#" onclick="logout();return false" style="color:#fff;opacity:.85">Sign out</a>`;
  if(!me.approved){$('#nav').innerHTML='';$('#view').innerHTML='<div class="card"><h2>Waiting for approval</h2><p>Your account is created. The admin needs to approve it before you can use the hub. Check again later.</p><button class="btn alt" onclick="boot()">Refresh</button></div>';return}
@@ -310,7 +347,9 @@ function resetPw(id){const w=prompt('New password (6+ characters)');if(w)run(()=
 function delMem(id){if(confirm('Remove this member and their duties and reports?'))run(()=>api('/rest/v1/rpc/admin_delete_member',{method:'POST',body:JSON.stringify({p_id:id})}),'Removed')}
 function addAnn(){const t=$('#ant').value.trim();if(!t)return toast('Write a title');run(async()=>{await ins('announcements',{title:t,body:$('#anb').value.trim(),pinned:$('#anp').checked});clearF=true},'Posted')}
 function pinAnn(id,v){run(()=>upd('announcements',id,{pinned:v}))}
-function addMeet(){const t=$('#ct').value.trim(),d=$('#cd').value;if(!t||!d)return toast('Add title and date');run(async()=>{await ins('meetings',{title:t,mdate:d,mtime:$('#cm').value.trim()||null,kind:$('#ck').value,unit:$('#cu').value||null,venue:$('#cv').value.trim()||null,notes:$('#cn').value.trim()||null});clearF=true},'Added to calendar')}
+function addMeet(){const t=$('#ct').value.trim(),d=$('#cd').value;if(!t||!d)return toast('Add title and date');const b={title:t,mdate:d,mtime:$('#cm').value.trim()||null,kind:$('#ck').value,unit:$('#cu').value||null,venue:$('#cv').value.trim()||null,notes:$('#cn').value.trim()||null},id=calEdit;calEdit='';calSel=d;{const x=new Date(d+'T00:00:00');calY=x.getFullYear();calM=x.getMonth()}run(async()=>{if(id)await upd('meetings',id,b);else await ins('meetings',b);clearF=true},id?'Event updated':'Added to calendar')}
+let calEdit='';
+function editMeet(id){const m=D.meets.find(x=>x.id===id);if(!m)return;calEdit=id;render();const set=(i,v)=>{const e=document.getElementById(i);if(e)e.value=v||''};set('ct',m.title);set('cd',m.mdate);set('cm',m.mtime);set('ck',m.kind);set('cu',m.unit);set('cv',m.venue);set('cn',m.notes);const e=document.getElementById('ct');e&&e.scrollIntoView({block:'center'})}
 function setAtt(pid,v){run(async()=>{if(!v)await api('/rest/v1/attendance?meeting_id=eq.'+U(attMeet)+'&member_id=eq.'+U(pid),{method:'DELETE'});else await api('/rest/v1/attendance?on_conflict=meeting_id,member_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({meeting_id:attMeet,member_id:pid,status:v})})})}
 function addBook(){const n=$('#rbn').value.trim();if(!n)return toast('Enter the book number');const c=parseInt($('#rbc').value||'0',10);if(!(c>=0))return toast('Check the amount');run(async()=>{await ins('receipt_books',{unit:$('#rbu').value,book_no:n,issued_to:$('#rbh').value.trim()||null,issued_on:$('#rbd').value||null,status:$('#rbs').value,collected:c,remarks:$('#rbr').value.trim()||null});clearF=true},'Book saved')}
 function setBook(id,b){run(()=>upd('receipt_books',id,b))}
@@ -330,6 +369,39 @@ function fillExport(){const set=(id,t)=>{const e=document.getElementById(id);if(
 async function copyOut(id){const e=document.getElementById(id);try{await navigator.clipboard.writeText(e.value)}catch(x){e.select();document.execCommand('copy')}toast('Copied')}
 function setProf(id,b){run(()=>upd('profiles',id,b),'Updated')}
 function del(t,id){if(confirm('Delete this?'))run(()=>rm(t,id))}
+
+let calY=new Date().getFullYear(),calM=new Date().getMonth(),calSel='';
+const pad2=n=>String(n).padStart(2,'0'),dstr=(y,m,d)=>y+'-'+pad2(m+1)+'-'+pad2(d);
+const addDays=(ds,n)=>{const d=new Date(ds+'T00:00:00');d.setDate(d.getDate()+n);return dstr(d.getFullYear(),d.getMonth(),d.getDate())};
+const kn=k=>({meeting:1,unit_circle:2,program:3}[k]||4),kcls=k=>({meeting:'',unit_circle:' k2',program:' k3'}[k]??' k4');
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'],WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const evRow=m=>`<div class="ev"><div class="bar2${kcls(m.kind)}"></div><div><b>${esc(m.title)}</b><div class="meta"><span class="tag kc${kn(m.kind)}" style="margin:0 4px 0 0">${KIND[m.kind]||'Other'}</span>${m.mtime?esc(m.mtime):''}${m.unit?' \u00b7 '+esc(m.unit):''}${m.venue?' \u00b7 '+esc(m.venue):''}</div>${m.notes?`<div class="meta" style="margin-top:3px">${esc(m.notes)}</div>`:''}</div></div>`;
+function calGrid(){
+ const t=today(),by={};D.meets.forEach(m=>{(by[m.mdate]=by[m.mdate]||[]).push(m)});
+ const first=new Date(calY,calM,1),lead=first.getDay(),dim=new Date(calY,calM+1,0).getDate(),tot=Math.ceil((lead+dim)/7)*7;
+ if(!calSel)calSel=(calY===new Date().getFullYear()&&calM===new Date().getMonth())?t:dstr(calY,calM,1);
+ let cells='';
+ for(let i=0;i<tot;i++){const dt=new Date(calY,calM,1-lead+i),ds=dstr(dt.getFullYear(),dt.getMonth(),dt.getDate()),ev=by[ds]||[],oth=dt.getMonth()!==calM;
+  cells+=`<button class="${oth?'o ':''}${ds===t?'td ':''}${ds===calSel?'sl':''}" onclick="calPick('${ds}')" aria-label="${ds}">${dt.getDate()}<span class="dots">${ev.slice(0,3).map(m=>`<i class="${kcls(m.kind).trim()}"></i>`).join('')}</span></button>`}
+ const sel=(by[calSel]||[]).slice().sort((a,b)=>(a.mtime||'').localeCompare(b.mtime||''));
+ return `<div class="card cal"><div class="cal-h"><b>${MN[calM]} ${calY}</b><div class="nv"><button onclick="calGo(0)">Today</button><button onclick="calGo(-1)" aria-label="Previous month">\u2039</button><button onclick="calGo(1)" aria-label="Next month">\u203a</button></div></div>
+<div class="cal-w">${WD.map(w=>`<span>${w}</span>`).join('')}</div><div class="cal-g">${cells}</div>
+<div class="leg">${Object.entries(KIND).map(([k,v])=>`<span><i class="${kcls(k).trim()}"></i>${v}</span>`).join('')}</div>
+<div class="cal-d"><h3>${calSel===t?'Today \u00b7 ':''}${fmt(calSel)}</h3>${sel.length?sel.map(evRow).join(''):'<div class="meta">Nothing scheduled this day.</div>'}</div></div>`}
+function calPick(ds){calSel=ds;const d=new Date(ds+'T00:00:00');calY=d.getFullYear();calM=d.getMonth();render()}
+function calGo(n){const t=new Date();if(n===0){calY=t.getFullYear();calM=t.getMonth();calSel=today()}else{const d=new Date(calY,calM+n,1);calY=d.getFullYear();calM=d.getMonth();calSel=''}render()}
+const sig=m=>[m.mdate,m.mtime,m.title].join('|');
+const soonEv=n=>{const t=today(),e=addDays(t,n);return D.meets.filter(m=>m.mdate>=t&&m.mdate<=e).sort((a,b)=>(a.mdate+(a.mtime||'')).localeCompare(b.mdate+(b.mtime||'')))};
+const seenMap=()=>{try{return JSON.parse(localStorage.getItem('wzh_seen_'+(me&&me.id))||'{}')}catch(e){return{}}};
+const unseen=()=>{const s=seenMap();return soonEv(7).filter(m=>s[m.id]!==sig(m))};
+function dayLabel(ds){const t=today();return ds===t?'Today':ds===addDays(t,1)?'Tomorrow':new Date(ds+'T00:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'})}
+function paintBell(){const b=$('#bell');if(!b)return;if(!sess||!me||!me.approved){b.style.display='none';return}const n=unseen().length;b.style.display='flex';b.innerHTML=IC.bell+(n?`<span class="bd">${n}</span>`:'')}
+function openNt(){const l=soonEv(7),g={};l.forEach(m=>(g[m.mdate]=g[m.mdate]||[]).push(m));
+ $('#nt').innerHTML=`<div class="pn" onclick="event.stopPropagation()"><h2>Coming up</h2><div class="sub">Next 7 days</div>${l.length?Object.keys(g).map(ds=>`<h3 style="font-size:12px;color:var(--b);text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2px">${dayLabel(ds)}</h3>${g[ds].map(evRow).join('')}`).join(''):'<div class="empty" style="margin-top:8px">No events in the next 7 days.</div>'}<button class="btn alt" style="margin-top:14px" onclick="go('calendar');closeNt()">Open calendar</button></div>`;
+ $('#nt').classList.add('open');const s=seenMap();l.forEach(m=>s[m.id]=sig(m));localStorage.setItem('wzh_seen_'+me.id,JSON.stringify(s));paintBell()}
+function closeNt(){$('#nt').classList.remove('open')}
+function soonCard(){const l=soonEv(3);if(!l.length)return '';return `<div class="card soon"><h2>Coming up</h2>${l.map(m=>`<div class="ev"><div class="bar2${kcls(m.kind)}"></div><div><b>${esc(m.title)}</b><div class="meta"><span class="tag${m.mdate===today()?' d':''}">${dayLabel(m.mdate)}</span> ${m.mtime?esc(m.mtime):''}${m.venue?' \u00b7 '+esc(m.venue):''}</div></div></div>`).join('')}</div>`}
+const _vn=V.notices;V.notices=()=>soonCard()+_vn();
 if(SB_URL.startsWith('__'))document.body.innerHTML='<p style="padding:20px">Supabase is not connected yet.</p>';else boot();
 </script>
 </body></html>
